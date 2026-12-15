@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Radar Comercial Herrería | Presentación</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;max-width:1030px;padding:30px 6%;background:#101519;color:#f6f4ee;font:17px/1.58 system-ui,sans-serif}header,footer{padding:20px 0;border-bottom:1px solid #465058}small,header{font:600 13px/1.5 monospace;letter-spacing:.08em;text-transform:uppercase;color:#ffb679}h1{font-size:clamp(38px,7vw,74px);letter-spacing:-.05em;line-height:1.03;margin:52px 0 20px}h2{font-size:24px;letter-spacing:-.025em;line-height:1.2}p{color:#cdd5da}main>p:first-of-type{font-size:21px;max-width:660px}section{margin:40px 0;border:1px solid #48545b;background:#192127;border-radius:14px;padding:clamp(18px,4vw,36px)}article{display:grid;grid-template-columns:1fr 1fr;gap:36px}footer{border-top:1px solid #465058;border-bottom:0;color:#b2c0c9;font-size:14px;margin-top:38px}button{font:inherit;color:inherit;border:1px solid #71828d;background:transparent;border-radius:8px;padding:9px 15px;margin:0 6px 8px 0;cursor:pointer}button[aria-pressed=true]{background:#ffb679;color:#101519;border-color:#ffb679}button:focus-visible{outline:3px solid white;outline-offset:3px}#ejemplo{border-left:3px solid #ffb679;padding-left:18px;margin-top:18px}#ejemplo p{margin:5px 0} @media(max-width:650px){article{display:block}h1{margin-top:32px}}
+</style></head><body>
+<header>Radar Comercial Herrería &nbsp; / &nbsp; Argentina</header>
+<main><h1>¿Qué conviene fabricar en el taller?</h1>
+<p>Radar Comercial Herrería ayuda a un emprendimiento de herrería industrial a elegir qué productos investigar, cotizar y probar antes de fabricar un lote.</p>
+<section><small>Demostración interactiva · Datos ficticios</small>
+<h2>Explorá una idea de producto</h2>
+<button aria-pressed="true">Maceteros</button><button aria-pressed="false">Estanterías</button><button aria-pressed="false">Leñeros</button>
+<div id="ejemplo" aria-live="polite"><strong>Macetero de hierro para balcón</strong><p>Comparar medidas, terminaciones para exterior y costo de envío.</p><p>Próximo paso: cotizar una muestra y consultar a viveros locales.</p></div></section>
+<article><div><h2>Cómo se usa</h2><p>El responsable del taller elige una categoría, compara referencias públicas y evalúa materiales, tiempo de fabricación y transporte. El informe distingue el interés de búsqueda de las ventas comprobadas.</p></div>
+<div><h2>Integración prevista</h2><p>La aplicación está en desarrollo. Se prevé consultar en modo lectura las tendencias de búsqueda de Mercado Libre Argentina mediante la API oficial y contrastarlas con los costos del taller.</p></div></article>
+<h2>Alcance y privacidad</h2><p>Es una herramienta de uso interno. La integración propuesta no requiere gestionar ventas, pagos ni mensajes de compradores. Esta demostración funciona con ejemplos locales, sin solicitar credenciales ni consultar cuentas reales.</p></main>
+<footer>Proyecto independiente · Sin afiliación con Mercado Libre</footer>
+<script>
+const box=document.querySelector('#ejemplo'),buttons=document.querySelectorAll('button');
+const items=[Array.from(box.children,e=>e.textContent),['Estantería modular de hierro y madera','Comparar anchos, facilidad de armado y volumen de embalaje.','Próximo paso: consultar qué dimensiones necesitan los comercios de la zona.'],['Leñero de interior','Comparar tamaños y revisar la estacionalidad del interés de búsqueda.','Próximo paso: estimar el costo por unidad y probar una preventa antes del invierno.']];
+buttons.forEach((button,i)=>button.onclick=()=>{buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));items[i].forEach((text,j)=>box.children[j].textContent=text)});
+</script></body></html>
